@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Live Student Search</title>
+  <style>
+    /* optional: simple styling */
+    #searchInput {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    #studentList li {
+      padding: 6px 0;
+      list-style: none;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="text" id="searchInput" placeholder="Search by name or roll no">
+
+  <ul id="studentList">
+    <li>Roll: 101 — Alice Johnson</li>
+    <li>Roll: 102 — Bob Smith</li>
+    <li>Roll: 103 — Charlie Rao</li>
+    <li>Roll: 104 — Diana Patel</li>
+    <!-- … more students … -->
+  </ul>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const list = document.getElementById('studentList');
+    const items = list.getElementsByTagName('li');
+
+    input.addEventListener('input', function() {
+      const query = input.value.trim().toLowerCase();
+
+      for (let i = 0; i < items.length; i++) {
+        const text = items[i].textContent.toLowerCase();
+        if (text.includes(query)) {
+          items[i].style.display = '';
+        } else {
+          items[i].style.display = 'none';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
